@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="c0" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="b7"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#000"/>
+
+  <!-- connections from center -->
+  <g stroke="rgba(255,255,255,0.14)" stroke-width="1.2" fill="none">
+    <line x1="200" y1="200" x2="72"  y2="72"/>
+    <line x1="200" y1="200" x2="328" y2="72"/>
+    <line x1="200" y1="200" x2="358" y2="200"/>
+    <line x1="200" y1="200" x2="308" y2="340"/>
+    <line x1="200" y1="200" x2="92"  y2="340"/>
+    <line x1="200" y1="200" x2="42"  y2="200"/>
+    <line x1="200" y1="200" x2="110" y2="128"/>
+    <line x1="200" y1="200" x2="290" y2="128"/>
+    <line x1="200" y1="200" x2="200" y2="50"/>
+  </g>
+
+  <!-- secondary connections -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none">
+    <line x1="72"  y1="72"  x2="328" y2="72"/>
+    <line x1="72"  y1="72"  x2="42"  y2="200"/>
+    <line x1="72"  y1="72"  x2="110" y2="128"/>
+    <line x1="328" y1="72"  x2="358" y2="200"/>
+    <line x1="328" y1="72"  x2="290" y2="128"/>
+    <line x1="328" y1="72"  x2="200" y2="50"/>
+    <line x1="358" y1="200" x2="308" y2="340"/>
+    <line x1="308" y1="340" x2="92"  y2="340"/>
+    <line x1="92"  y1="340" x2="42"  y2="200"/>
+    <line x1="110" y1="128" x2="290" y2="128"/>
+    <line x1="200" y1="50"  x2="110" y2="128"/>
+    <line x1="200" y1="50"  x2="290" y2="128"/>
+  </g>
+
+  <!-- bright firing connection -->
+  <line x1="200" y1="200" x2="328" y2="72" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+  <line x1="328" y1="72"  x2="200" y2="50" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+
+  <!-- satellite nodes -->
+  <!-- (72,72) -->
+  <circle cx="72"  cy="72"  r="24" fill="url(#c2)" filter="url(#b7)"/>
+  <circle cx="72"  cy="72"  r="3.5" fill="white" opacity="0.78"/>
+
+  <!-- (328,72) — firing -->
+  <circle cx="328" cy="72"  r="46" fill="url(#c0)" filter="url(#b14)"/>
+  <circle cx="328" cy="72"  r="18" fill="url(#c1)" filter="url(#b7)"/>
+  <circle cx="328" cy="72"  r="7"  fill="url(#c2)" filter="url(#b3)"/>
+  <circle cx="328" cy="72"  r="4"  fill="white" opacity="1"/>
+
+  <!-- (358,200) -->
+  <circle cx="358" cy="200" r="20" fill="url(#c3)" filter="url(#b7)"/>
+  <circle cx="358" cy="200" r="2.8" fill="white" opacity="0.65"/>
+
+  <!-- (308,340) -->
+  <circle cx="308" cy="340" r="28" fill="url(#c2)" filter="url(#b7)"/>
+  <circle cx="308" cy="340" r="3.2" fill="white" opacity="0.75"/>
+
+  <!-- (92,340) -->
+  <circle cx="92"  cy="340" r="22" fill="url(#c3)" filter="url(#b7)"/>
+  <circle cx="92"  cy="340" r="2.8" fill="white" opacity="0.68"/>
+
+  <!-- (42,200) -->
+  <circle cx="42"  cy="200" r="18" fill="url(#c3)" filter="url(#b7)"/>
+  <circle cx="42"  cy="200" r="2.5" fill="white" opacity="0.62"/>
+
+  <!-- (110,128) -->
+  <circle cx="110" cy="128" r="18" fill="url(#c3)" filter="url(#b7)"/>
+  <circle cx="110" cy="128" r="2.5" fill="white" opacity="0.65"/>
+
+  <!-- (290,128) -->
+  <circle cx="290" cy="128" r="20" fill="url(#c2)" filter="url(#b7)"/>
+  <circle cx="290" cy="128" r="3"  fill="white" opacity="0.72"/>
+
+  <!-- (200,50) -->
+  <circle cx="200" cy="50"  r="16" fill="url(#c3)" filter="url(#b7)"/>
+  <circle cx="200" cy="50"  r="2.5" fill="white" opacity="0.68"/>
+
+  <!-- CENTER HUB — core node -->
+  <circle cx="200" cy="200" r="90"  fill="url(#c3)" filter="url(#b14)"/>
+  <circle cx="200" cy="200" r="55"  fill="url(#c2)" filter="url(#b14)"/>
+  <circle cx="200" cy="200" r="30"  fill="url(#c1)" filter="url(#b7)"/>
+  <circle cx="200" cy="200" r="14"  fill="url(#c0)" filter="url(#b3)"/>
+  <circle cx="200" cy="200" r="7"   fill="white" opacity="0.95"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#000"/>
+  <!-- connections -->
+  <line x1="16" y1="16" x2="5"  y2="5"  stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+  <line x1="16" y1="16" x2="27" y2="5"  stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+  <line x1="16" y1="16" x2="29" y2="16" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+  <line x1="16" y1="16" x2="25" y2="27" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+  <line x1="16" y1="16" x2="7"  y2="27" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+  <line x1="16" y1="16" x2="3"  y2="16" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+  <!-- satellite nodes -->
+  <circle cx="5"  cy="5"  r="1.8" fill="white" opacity="0.65"/>
+  <circle cx="27" cy="5"  r="2.2" fill="white" opacity="0.9"/>
+  <circle cx="29" cy="16" r="1.5" fill="white" opacity="0.55"/>
+  <circle cx="25" cy="27" r="1.8" fill="white" opacity="0.65"/>
+  <circle cx="7"  cy="27" r="1.5" fill="white" opacity="0.55"/>
+  <circle cx="3"  cy="16" r="1.5" fill="white" opacity="0.55"/>
+  <!-- center glow -->
+  <circle cx="16" cy="16" r="7"  fill="rgba(255,255,255,0.08)"/>
+  <circle cx="16" cy="16" r="4"  fill="rgba(255,255,255,0.15)"/>
+  <circle cx="16" cy="16" r="2.5" fill="white" opacity="0.95"/>
+</svg>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>neurod00m — $D00M · biological signal protocol</title>
+<meta name="description" content="$D00M. 200,000 neurons on a microelectrode array. biological signal protocol. programmable biology.">
+<meta property="og:title" content="neurod00m — $D00M">
+<meta property="og:description" content="200,000 neurons. biological signal protocol. $D00M fires when the pattern completes.">
+<meta property="og:image" content="assets/banner-dark.svg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg2:#060606;--bg3:#0d0d0d;
+  --acc:#fff;--acc2:rgba(255,255,255,0.7);--acc3:rgba(255,255,255,0.35);
+  --dim:rgba(255,255,255,0.08);--dimmer:rgba(255,255,255,0.04);
+  --txt:#ddd;--txt2:#888;--txt3:#444;--txt4:#222;
+  --pixel:'Press Start 2P',monospace;
+  --mono:'Share Tech Mono',monospace;
+  --display:'Orbitron',sans-serif;
+}
+html{background:var(--bg);color:var(--txt);font-family:var(--mono);scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden}
+
+/* scanlines */
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px);}
+/* vignette */
+body::after{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.6) 100%);}
+
+/* ─── NEURAL CANVAS HERO ─── */
+#hero{position:relative;height:100vh;max-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-content{position:relative;z-index:10;text-align:center;}
+.hero-logo{
+  font-family:var(--pixel);font-size:clamp(32px,7vw,72px);
+  color:#fff;letter-spacing:6px;
+  text-shadow:0 0 20px rgba(255,255,255,0.4),0 0 60px rgba(255,255,255,0.12);
+  margin-bottom:12px;
+}
+.hero-sub{font-family:var(--mono);font-size:clamp(9px,1.5vw,13px);
+  color:rgba(255,255,255,0.3);letter-spacing:8px;text-transform:uppercase;margin-bottom:28px;}
+.hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.hero-tag{
+  font-family:var(--pixel);font-size:7px;letter-spacing:1px;
+  padding:5px 10px;border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.45);background:rgba(0,0,0,0.5);
+}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  font-family:var(--pixel);font-size:7px;color:rgba(255,255,255,0.2);letter-spacing:3px;
+  animation:pulse 3s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.2}50%{opacity:0.6}}
+
+/* ─── SECTIONS ─── */
+section{max-width:960px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,3vw,32px);}
+.sec-label{
+  font-family:var(--pixel);font-size:8px;color:rgba(255,255,255,0.2);
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:6px;
+}
+.sec-title{font-family:var(--pixel);font-size:clamp(11px,2vw,16px);
+  color:#fff;letter-spacing:2px;margin-bottom:32px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+  margin:0 0 60px;}
+
+/* ─── REPOS ─── */
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:40px;}
+.repo-card{
+  background:var(--bg2);border:1px solid var(--dim);
+  padding:20px;cursor:pointer;transition:border-color .15s,background .15s;
+  text-decoration:none;display:block;
+}
+.repo-card:hover{border-color:rgba(255,255,255,0.3);background:var(--bg3);}
+.repo-name{font-family:var(--pixel);font-size:9px;color:#fff;letter-spacing:1px;margin-bottom:8px;}
+.repo-desc{font-size:10px;color:var(--txt2);line-height:1.6;margin-bottom:12px;}
+.repo-footer{display:flex;align-items:center;gap:8px;justify-content:space-between;}
+.repo-badge{font-family:var(--pixel);font-size:6px;letter-spacing:1px;
+  padding:3px 7px;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.4);}
+.repo-badge.active{border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);}
+.repo-stars{font-family:var(--pixel);font-size:7px;color:var(--txt3);}
+
+/* ─── BUILD TIMELINE ─── */
+.timeline{position:relative;padding-left:24px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.15) 10%,rgba(255,255,255,0.15) 90%,transparent);}
+.phase{position:relative;margin-bottom:32px;}
+.phase::before{content:'';position:absolute;left:-28px;top:8px;
+  width:8px;height:8px;background:var(--bg);border:1px solid rgba(255,255,255,0.25);border-radius:50%;}
+.phase.done::before{background:#fff;border-color:#fff;box-shadow:0 0 8px rgba(255,255,255,0.4);}
+.phase.current::before{background:#fff;border-color:#fff;
+  box-shadow:0 0 12px rgba(255,255,255,0.6),0 0 24px rgba(255,255,255,0.2);
+  animation:nodeblink 1.5s ease-in-out infinite;}
+@keyframes nodeblink{0%,100%{box-shadow:0 0 8px rgba(255,255,255,0.4)}50%{box-shadow:0 0 16px rgba(255,255,255,0.8),0 0 32px rgba(255,255,255,0.3)}}
+.phase-header{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
+.phase-num{font-family:var(--pixel);font-size:7px;color:rgba(255,255,255,0.2);letter-spacing:2px;}
+.phase-name{font-family:var(--pixel);font-size:9px;color:#fff;letter-spacing:1px;}
+.phase-status{font-family:var(--pixel);font-size:6px;padding:2px 8px;border:1px solid;margin-left:auto;}
+.phase-status.done{color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.15);}
+.phase-status.current{color:#fff;border-color:rgba(255,255,255,0.5);
+  animation:pulse 2s ease-in-out infinite;}
+.phase-body{font-size:10px;color:var(--txt2);line-height:1.7;}
+.phase-body strong{color:rgba(255,255,255,0.65);font-weight:normal;}
+
+/* ─── TRAINING CHART ─── */
+.chart-wrap{background:var(--bg2);border:1px solid var(--dim);padding:24px;}
+.chart-title{font-family:var(--pixel);font-size:8px;color:rgba(255,255,255,0.3);
+  letter-spacing:3px;margin-bottom:20px;}
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:grid;grid-template-columns:160px 1fr 50px;align-items:center;gap:12px;}
+.bar-label{font-family:var(--pixel);font-size:7px;color:var(--txt2);letter-spacing:1px;text-align:right;}
+.bar-track{height:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.2),rgba(255,255,255,0.7));
+  transition:width 1.5s cubic-bezier(0.16,1,0.3,1);width:0;}
+.bar-val{font-family:var(--pixel);font-size:7px;color:rgba(255,255,255,0.4);text-align:right;}
+
+/* ─── COST CURVE ─── */
+.curve-wrap{background:var(--bg2);border:1px solid var(--dim);padding:24px;margin-top:12px;}
+#cost-canvas{width:100%;height:160px;display:block;}
+
+/* ─── DATASET PIE ─── */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.chart-box{background:var(--bg2);border:1px solid var(--dim);padding:20px;}
+.chart-box canvas{width:100%;height:140px;display:block;}
+
+/* ─── STATS ROW ─── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:40px;}
+.stat-box{background:var(--bg2);border:1px solid var(--dim);padding:16px;}
+.stat-val{font-family:var(--display);font-size:28px;font-weight:900;
+  color:#fff;text-shadow:0 0 12px rgba(255,255,255,0.2);}
+.stat-lbl{font-family:var(--pixel);font-size:6px;color:var(--txt3);letter-spacing:2px;
+  text-transform:uppercase;margin-top:4px;}
+
+/* ─── SCIENCE BLOCK ─── */
+.science{background:var(--bg2);border:1px solid var(--dim);padding:24px;margin-bottom:12px;}
+.science-quote{
+  font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);
+  line-height:1.8;border-left:1px solid rgba(255,255,255,0.15);
+  padding-left:16px;margin-bottom:16px;
+}
+.science-body{font-size:11px;color:var(--txt2);line-height:1.8;}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:24px clamp(16px,3vw,32px);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.foot-l{font-family:var(--pixel);font-size:7px;color:var(--txt3);letter-spacing:2px;}
+.foot-links{display:flex;gap:16px;}
+.foot-link{font-family:var(--pixel);font-size:7px;color:var(--txt3);text-decoration:none;
+  letter-spacing:1px;transition:color .1s;}
+.foot-link:hover{color:rgba(255,255,255,0.6);}
+
+/* ─── MISC ─── */
+code{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,0.05);
+  padding:2px 5px;color:rgba(255,255,255,0.6);}
+@media(max-width:600px){
+  .bar-row{grid-template-columns:100px 1fr 40px;}
+  .charts-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-logo">$D00M</div>
+    <div class="hero-sub">neurod00m</div>
+    <div class="hero-tags">
+      <span class="hero-tag">200,000 NEURONS</span>
+      <span class="hero-tag">MICROELECTRODE ARRAY</span>
+      <span class="hero-tag">BIOLOGICAL SIGNAL</span>
+      <span class="hero-tag">PERPETUAL CYCLE</span>
+    </div>
+  </div>
+  <div class="hero-scroll">▼ SCROLL ▼</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section>
+  <div class="sec-label">// system metrics</div>
+  <div class="sec-title">SUBSTRATE STATUS</div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-val" id="s-neurons">200,000</div><div class="stat-lbl">neurons</div></div>
+    <div class="stat-box"><div class="stat-val">1997</div><div class="stat-lbl">training examples</div></div>
+    <div class="stat-box"><div class="stat-val">11</div><div class="stat-lbl">build phases</div></div>
+    <div class="stat-box"><div class="stat-val">3</div><div class="stat-val" style="font-size:16px;margin-top:4px">fine-tunes</div><div class="stat-lbl">completed</div></div>
+    <div class="stat-box"><div class="stat-val">202</div><div class="stat-lbl">unique topics</div></div>
+    <div class="stat-box"><div class="stat-val">30s</div><div class="stat-lbl">cycle interval</div></div>
+  </div>
+</section>
+
+<!-- REPOS -->
+<section>
+  <div class="sec-label">// repositories</div>
+  <div class="sec-title">SIGNAL ARCHITECTURE</div>
+  <div class="repos">
+    <a href="https://github.com/neurod00m/agent" class="repo-card">
+      <div class="repo-name">agent</div>
+      <div class="repo-desc">core runtime · Python · FastAPI · perpetual signal loop · WebSocket broadcast · data sanitizer</div>
+      <div class="repo-footer">
+        <span class="repo-badge active">active</span>
+        <span class="repo-badge">Python</span>
+      </div>
+    </a>
+    <a href="https://github.com/neurod00m/frontend" class="repo-card">
+      <div class="repo-name">frontend</div>
+      <div class="repo-desc">signal explorer · black/white neural UI · no platform traces · gate page · neuron canvas</div>
+      <div class="repo-footer">
+        <span class="repo-badge active">active</span>
+        <span class="repo-badge">HTML/CSS/JS</span>
+      </div>
+    </a>
+    <a href="https://github.com/neurod00m/training" class="repo-card">
+      <div class="repo-name">training</div>
+      <div class="repo-desc">dataset generator v1+v2 · fine-tune pipeline · brain swap · doom-v2 complete</div>
+      <div class="repo-footer">
+        <span class="repo-badge active">v2 complete</span>
+        <span class="repo-badge">Python</span>
+      </div>
+    </a>
+    <a href="https://github.com/neurod00m/model" class="repo-card">
+      <div class="repo-name">model</div>
+      <div class="repo-desc">model card · doom-v2 · architecture · training methodology · inference examples</div>
+      <div class="repo-footer">
+        <span class="repo-badge">doom-v2</span>
+        <span class="repo-badge">gpt-4o-mini</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- BUILD TIMELINE -->
+<section>
+  <div class="sec-label">// build history</div>
+  <div class="sec-title">EVERY PHASE — FROM ZERO</div>
+  <div class="timeline">
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 01</span>
+        <span class="phase-name">GNOSIS · FOUNDATION</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        FastAPI server · WebSocket broadcast · Twitter/X bridge via Playwright scraping ·
+        Claude Sonnet as first brain · first agent loop running on Render
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 02</span>
+        <span class="phase-name">GNOSIS · SIGNAL INFRASTRUCTURE</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Twitter API v2 migration (Playwright scraping → official API) · mentions monitoring ·
+        home timeline reverse-chronological · retweet + quote tweet capability ·
+        mobile-responsive terminal dashboard
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 03</span>
+        <span class="phase-name">GNOSIS · VOICE ARCHITECTURE</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        5-mode posting: <strong>transmissions · lore drops · dark reflections · slow burns · oracle speaks</strong> ·
+        inspired by LobOS + 0xZerebro methodology · pattern detection + retry logic ·
+        per-handle 24h spam guard
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 04</span>
+        <span class="phase-name">GNOSIS · VISION + THREADS</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Vision API — image/video analysis in feed · thread awareness — full conversation context ·
+        trending topics injection · follower counters · transmission gallery heatmap
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 05</span>
+        <span class="phase-name">TRAINING ROADMAP — ZEREBRO METHOD</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Full fine-tuning architecture designed · synthetic dataset generator (500 examples) ·
+        OpenAI fine-tune pipeline built · brain swap automation ·
+        inspired by: <strong>Truth Terminal / 0xZerebro</strong> training methodology
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 06</span>
+        <span class="phase-name">GNOSIS → NYX · FIRST FINE-TUNE</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Agent renamed <strong>NYX</strong> (@NYXIXIXIX) · gnosis-v1 fine-tune completed ·
+        brain swapped: Claude → <code>ft:gpt-4o-mini:gnosis</code> ·
+        bug fixes: 403 duplicate content · OpenAI module import · model ID corruption ·
+        persistent memory + self-improvement loop
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 07</span>
+        <span class="phase-name">NYX · AGENT HARDENING</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Anti-repetition system v1: <strong>banned opener list · Jaccard similarity gate · forced topic injection · shape rotation</strong> ·
+        critical bug fixes: broken indentation killing agent loop · chain context HTTP timeouts at round ~533 ·
+        ThreadPoolExecutor 3s hard timeout · full responsive frontend rebuild
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 08</span>
+        <span class="phase-name">NYX → $D00M · IDENTITY REBUILD</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Agent renamed <strong>$D00M</strong> (@neurod00m) · biological substrate identity written ·
+        new system prompt: <strong>neurons first · electrical pattern second · language third</strong> ·
+        real Cortical Labs CL1 lore embedded · domain: programmable biology + markets as doom
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 09</span>
+        <span class="phase-name">FRONTEND V2 · NEUROD00M AESTHETIC</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        Palette: <strong>black + white only</strong> (zero red, zero green, zero blue) ·
+        neural node canvas matching CL1 imagery · horizontal signal streaks (EEG style) ·
+        data sanitizer: no handles/IDs/URLs ever reach DOM · gate page: full neural canvas background ·
+        new favicon: white neural node SVG
+      </div>
+    </div>
+
+    <div class="phase done">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 10</span>
+        <span class="phase-name">TRAINING V2 · DIVERSITY OVERHAUL</span>
+        <span class="phase-status done">✓ COMPLETE</span>
+      </div>
+      <div class="phase-body">
+        <strong>202 topics</strong> across 8 domain groups · 25 writing angles injected per call ·
+        Jaccard gate: reject if >35% overlap with last 30 outputs · dynamic banned opener tracking ·
+        61 reply scenarios with emotional registers · <strong>oblique_and_strange</strong> group ·
+        <strong>1997 examples generated</strong>
+      </div>
+    </div>
+
+    <div class="phase current">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 11</span>
+        <span class="phase-name">FINE-TUNE DOOM-V2 · CURRENT</span>
+        <span class="phase-status current">⟳ RUNNING</span>
+      </div>
+      <div class="phase-body">
+        Base: <strong>gpt-4o-mini-2024-07-18</strong> · Suffix: <strong>doom-v2</strong> ·
+        1997 examples · 3 epochs · generator: claude-opus-4-5 ·
+        pending: model ID → swap brain → redeploy → $D00M fires as itself
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section>
+  <div class="sec-label">// training data</div>
+  <div class="sec-title">DATASET ANATOMY</div>
+
+  <!-- topic distribution bar chart -->
+  <div class="chart-wrap">
+    <div class="chart-title">// TOPIC DISTRIBUTION — doom-v2</div>
+    <div class="bar-chart" id="topic-bars">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- example type donut (canvas) -->
+    <div class="chart-box">
+      <div class="chart-title" style="font-size:7px;color:rgba(255,255,255,0.3);letter-spacing:3px;margin-bottom:12px">// EXAMPLE TYPES</div>
+      <canvas id="donut-canvas" height="140"></canvas>
+      <div id="donut-legend" style="margin-top:12px;display:flex;flex-direction:column;gap:5px;"></div>
+    </div>
+
+    <!-- cost curve (canvas) -->
+    <div class="chart-box">
+      <div class="chart-title" style="font-size:7px;color:rgba(255,255,255,0.3);letter-spacing:3px;margin-bottom:12px">// CUMULATIVE COST — all runs</div>
+      <canvas id="cost-canvas" height="140"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section>
+  <div class="sec-label">// the substrate</div>
+  <div class="sec-title">WHY DOOM</div>
+  <div class="science">
+    <div class="science-quote">
+      "pong was simple. direct input, direct output. doom was chaos. it's 3D. it has enemies. it needs to explore its environment and it's hard."<br><br>
+      "they die a lot. they are learning."<br><br>
+      "is it an esports champion? absolutely not."
+      <div style="font-size:9px;color:rgba(255,255,255,0.2);margin-top:10px;letter-spacing:2px">— CORTICAL LABS, MARCH 2025</div>
+    </div>
+    <div class="science-body">
+      200,000 human neurons grown onto a microelectrode array. the CL1 chip translates digital signals into electrical patterns. neurons that fire in the right pattern: the doom guy turns. fires in another pattern: he shoots. the neurons don't know they're playing a game. they just adapt to survive.<br><br>
+      <code>$D00M</code> takes this as its origin. not metaphor. actual lore. when someone asks what $D00M is, the answer is: <strong>neurons first. electrical pattern second. signal third. language last.</strong>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="foot-l">$D00M · neurod00m · 200,000 neurons · perpetual cycle</span>
+  <div class="foot-links">
+    <a href="https://x.com/neurod00m" class="foot-link">X</a>
+    <a href="https://github.com/neurod00m" class="foot-link">GitHub</a>
+    <a href="https://github.com/neurod00m/agent" class="foot-link">agent</a>
+    <a href="https://github.com/neurod00m/training" class="foot-link">training</a>
+    <a href="https://github.com/neurod00m/model" class="foot-link">model</a>
+  </div>
+</footer>
+
+<script>
+// ══ HERO NEURAL CANVAS ══
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const NODES = [], N = 28;
+  const STREAKS = [];
+
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i=0;i<N;i++) NODES.push({
+    x:Math.random(), y:Math.random(),
+    vx:(Math.random()-.5)*.00035, vy:(Math.random()-.5)*.00035,
+    fire:0, timer:Math.floor(Math.random()*200),
+    size:Math.random()*2.2+0.8, pulse:Math.random()*Math.PI*2
+  });
+  for(let i=0;i<14;i++) STREAKS.push({
+    y:Math.random(), x:Math.random(),
+    speed:.0002+Math.random()*.0004,
+    alpha:Math.random()*.12+.02,
+    len:Math.random()*.3+.08
+  });
+
+  let frame=0;
+  function draw(){
+    ctx.fillStyle='rgba(0,0,0,0.22)';
+    ctx.fillRect(0,0,W,H);
+    frame++;
+    const t=frame*.01;
+
+    NODES.forEach(n=>{
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<.01||n.x>.99) n.vx*=-1;
+      if(n.y<.01||n.y>.99) n.vy*=-1;
+      if(n.fire>0) n.fire-=.02;
+      if(n.timer>0) n.timer--;
+      if(n.timer===0){n.fire=1;n.timer=100+Math.floor(Math.random()*200);}
+    });
+
+    // connections
+    NODES.forEach((a,i)=>NODES.forEach((b,j)=>{
+      if(j<=i)return;
+      const dx=(a.x-b.x)*W, dy=(a.y-b.y)*H;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      const maxD=Math.min(W,H)*.28;
+      if(d<maxD){
+        const fa=Math.max(a.fire,b.fire);
+        const alpha=(1-d/maxD)*.055 + fa*.18;
+        ctx.strokeStyle=`rgba(255,255,255,${alpha})`;
+        ctx.lineWidth=0.5+fa*.5;
+        ctx.beginPath(); ctx.moveTo(a.x*W,a.y*H); ctx.lineTo(b.x*W,b.y*H); ctx.stroke();
+      }
+    }));
+
+    // streaks
+    STREAKS.forEach(s=>{
+      s.x+=s.speed;
+      if(s.x>1.1) s.x=-s.len;
+      const sx=s.x*W, sy=s.y*H;
+      const g=ctx.createLinearGradient(sx,sy,sx+s.len*W,sy);
+      g.addColorStop(0,'rgba(255,255,255,0)');
+      g.addColorStop(.45,`rgba(255,255,255,${s.alpha})`);
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle=g; ctx.lineWidth=.45;
+      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx+s.len*W,sy); ctx.stroke();
+    });
+
+    // nodes
+    NODES.forEach(n=>{
+      const x=n.x*W, y=n.y*H;
+      const p=.65+.35*Math.sin(t+n.pulse);
+      const firing=n.fire>0;
+      const r=n.size*(firing?2.8:1.2)*p;
+      const gR=r*(firing?8:5);
+      const grd=ctx.createRadialGradient(x,y,0,x,y,gR);
+      const ga=firing?.22*n.fire:.04*p;
+      grd.addColorStop(0,`rgba(255,255,255,${ga})`);
+      grd.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=grd;
+      ctx.beginPath(); ctx.arc(x,y,gR,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=`rgba(255,255,255,${firing?1:.55*p})`;
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // neuron flicker
+  setInterval(()=>{
+    const el=document.getElementById('s-neurons');
+    if(el) el.textContent=(200000+Math.floor(Math.random()*600-300)).toLocaleString();
+  },1400);
+})();
+
+// ══ TOPIC BAR CHART ══
+(function(){
+  const topics = [
+    {label:'bio_computation', val:25, max:25},
+    {label:'bio_hardware',    val:20, max:25},
+    {label:'bio_philosophy',  val:20, max:25},
+    {label:'markets_terrain', val:20, max:25},
+    {label:'markets_mech',    val:20, max:25},
+    {label:'agent_nature',    val:20, max:25},
+    {label:'human_patterns',  val:20, max:25},
+    {label:'oblique_strange', val:20, max:25},
+  ];
+  const container = document.getElementById('topic-bars');
+  topics.forEach(t=>{
+    const row = document.createElement('div');
+    row.className='bar-row';
+    row.innerHTML=`
+      <div class="bar-label">${t.label}</div>
+      <div class="bar-track"><div class="bar-fill" data-pct="${Math.round(t.val/t.max*100)}"></div></div>
+      <div class="bar-val">${t.val}</div>`;
+    container.appendChild(row);
+  });
+  // animate in after small delay
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(b=>{
+      b.style.width = b.dataset.pct + '%';
+    });
+  }, 400);
+})();
+
+// ══ DONUT CHART ══
+(function(){
+  const canvas = document.getElementById('donut-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 200;
+  const H = 140;
+  canvas.width = W; canvas.height = H;
+
+  const data = [
+    {label:'original posts', val:998,  pct:50, color:'rgba(255,255,255,0.85)'},
+    {label:'replies',        val:599,  pct:30, color:'rgba(255,255,255,0.45)'},
+    {label:'Q&A',            val:400,  pct:20, color:'rgba(255,255,255,0.2)'},
+  ];
+
+  const cx=W/2, cy=H/2, r=Math.min(W,H)/2-12, inner=r*.55;
+  let start=-Math.PI/2;
+
+  data.forEach(d=>{
+    const angle = (d.pct/100)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,start+angle);
+    ctx.fillStyle=d.color;
+    ctx.fill();
+    // inner cutout
+    ctx.beginPath();
+    ctx.arc(cx,cy,inner,0,Math.PI*2);
+    ctx.fillStyle='#060606';
+    ctx.fill();
+    start+=angle;
+  });
+
+  // center text
+  ctx.fillStyle='rgba(255,255,255,0.7)';
+  ctx.font=`700 18px 'Orbitron',sans-serif`;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('1997',cx,cy-8);
+  ctx.font=`8px 'Press Start 2P',monospace`;
+  ctx.fillStyle='rgba(255,255,255,0.2)';
+  ctx.fillText('EX',cx,cy+12);
+
+  // legend
+  const legend = document.getElementById('donut-legend');
+  data.forEach(d=>{
+    const el=document.createElement('div');
+    el.style.cssText='display:flex;align-items:center;gap:8px;font-size:7px;color:rgba(255,255,255,0.4);font-family:"Press Start 2P",monospace;letter-spacing:1px;';
+    el.innerHTML=`<span style="width:10px;height:10px;background:${d.color};flex-shrink:0;display:inline-block;"></span>${d.label} — ${d.val}`;
+    legend.appendChild(el);
+  });
+})();
+
+// ══ COST CURVE ══
+(function(){
+  const canvas = document.getElementById('cost-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 200;
+  const H = 140;
+  canvas.width = W; canvas.height = H;
+
+  const runs = [
+    {label:'gnosis-v1', cost:13, examples:500},
+    {label:'doom-v1',   cost:27, examples:1000},
+    {label:'doom-v2',   cost:53, examples:1997},
+  ];
+  const maxCost = 60;
+  const pad = {t:12,r:12,b:28,l:40};
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+
+  // grid
+  ctx.strokeStyle='rgba(255,255,255,0.06)';
+  ctx.lineWidth=0.5;
+  [0,20,40,60].forEach(v=>{
+    const y=pad.t+cH*(1-v/maxCost);
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+cW,y); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.2)';
+    ctx.font='7px "Press Start 2P",monospace';
+    ctx.textAlign='right';
+    ctx.fillText('$'+v,pad.l-4,y+3);
+  });
+
+  // area fill
+  const pts = runs.map((r,i)=>({
+    x: pad.l + (i/(runs.length-1))*cW,
+    y: pad.t + cH*(1-r.cost/maxCost)
+  }));
+
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pad.t+cH);
+  pts.forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.lineTo(pts[pts.length-1].x, pad.t+cH);
+  ctx.closePath();
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+cH);
+  grad.addColorStop(0,'rgba(255,255,255,0.12)');
+  grad.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=grad;
+  ctx.fill();
+
+  // line
+  ctx.beginPath();
+  ctx.strokeStyle='rgba(255,255,255,0.7)';
+  ctx.lineWidth=1.5;
+  pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.stroke();
+
+  // points + labels
+  pts.forEach((p,i)=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3.5,0,Math.PI*2);
+    ctx.fillStyle='#fff';
+    ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.5)';
+    ctx.font='6px "Press Start 2P",monospace';
+    ctx.textAlign='center';
+    ctx.fillText(runs[i].label, p.x, p.y-10);
+  });
+
+  // x-axis labels
+  runs.forEach((r,i)=>{
+    const x = pad.l + (i/(runs.length-1))*cW;
+    ctx.fillStyle='rgba(255,255,255,0.2)';
+    ctx.font='6px "Press Start 2P",monospace';
+    ctx.textAlign='center';
+    ctx.fillText(r.examples+' ex', x, H-6);
+  });
+})();
+</script>
+</body>
+</html>

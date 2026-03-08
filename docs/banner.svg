@@ -1,0 +1,116 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="640" fill="#000000"/>
+  <defs>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="white" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeGlowBig" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="white" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="centerVig" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="black" stop-opacity="0"/>
+      <stop offset="100%" stop-color="black" stop-opacity="0.6"/>
+    </radialGradient>
+    <pattern id="scanlines" width="1" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="black" y="3"/>
+    </pattern>
+  </defs>
+
+  <!-- ── NODE NETWORK ── -->
+  <!-- connections -->
+  <line x1="80"  y1="120" x2="240" y2="200" stroke="white" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="240" y1="200" x2="420" y2="140" stroke="white" stroke-opacity="0.10" stroke-width="1"/>
+  <line x1="240" y1="200" x2="380" y2="340" stroke="white" stroke-opacity="0.07" stroke-width="1"/>
+  <line x1="420" y1="140" x2="600" y2="240" stroke="white" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="380" y1="340" x2="600" y2="240" stroke="white" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="600" y1="240" x2="800" y2="160" stroke="white" stroke-opacity="0.10" stroke-width="1"/>
+  <line x1="600" y1="240" x2="760" y2="380" stroke="white" stroke-opacity="0.07" stroke-width="1"/>
+  <line x1="800" y1="160" x2="960" y2="260" stroke="white" stroke-opacity="0.09" stroke-width="1"/>
+  <line x1="760" y1="380" x2="960" y2="260" stroke="white" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="960" y1="260" x2="1120" y2="180" stroke="white" stroke-opacity="0.10" stroke-width="1"/>
+  <line x1="960" y1="260" x2="1100" y2="400" stroke="white" stroke-opacity="0.07" stroke-width="1"/>
+  <line x1="1120" y1="180" x2="1240" y2="240" stroke="white" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="80"  y1="120" x2="40"  y2="280" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="40"  y1="280" x2="240" y2="200" stroke="white" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="380" y1="340" x2="200" y2="440" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="200" y1="440" x2="380" y2="520" stroke="white" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="760" y1="380" x2="600" y2="480" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="1100" y1="400" x2="1200" y2="500" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="420" y1="140" x2="460" y2="60"  stroke="white" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="800" y1="160" x2="840" y2="60"  stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+
+  <!-- horizontal signal streaks -->
+  <line x1="0"   y1="180" x2="400" y2="180" stroke="white" stroke-opacity="0.04" stroke-width="0.5"/>
+  <line x1="100" y1="300" x2="700" y2="300" stroke="white" stroke-opacity="0.03" stroke-width="0.5"/>
+  <line x1="600" y1="420" x2="1280" y2="420" stroke="white" stroke-opacity="0.04" stroke-width="0.5"/>
+  <line x1="900" y1="100" x2="1280" y2="100" stroke="white" stroke-opacity="0.04" stroke-width="0.5"/>
+  <line x1="0"   y1="500" x2="500" y2="500" stroke="white" stroke-opacity="0.03" stroke-width="0.5"/>
+
+  <!-- node glows -->
+  <ellipse cx="240"  cy="200" rx="40" ry="40" fill="url(#nodeGlow)" opacity="0.9"/>
+  <ellipse cx="600"  cy="240" rx="55" ry="55" fill="url(#nodeGlowBig)" opacity="1.0"/>
+  <ellipse cx="960"  cy="260" rx="40" ry="40" fill="url(#nodeGlow)" opacity="0.8"/>
+  <ellipse cx="420"  cy="140" rx="30" ry="30" fill="url(#nodeGlow)" opacity="0.6"/>
+  <ellipse cx="800"  cy="160" rx="30" ry="30" fill="url(#nodeGlow)" opacity="0.6"/>
+  <ellipse cx="380"  cy="340" rx="22" ry="22" fill="url(#nodeGlow)" opacity="0.5"/>
+  <ellipse cx="760"  cy="380" rx="22" ry="22" fill="url(#nodeGlow)" opacity="0.5"/>
+  <ellipse cx="1120" cy="180" rx="25" ry="25" fill="url(#nodeGlow)" opacity="0.5"/>
+  <ellipse cx="80"   cy="120" rx="18" ry="18" fill="url(#nodeGlow)" opacity="0.4"/>
+  <ellipse cx="1100" cy="400" rx="18" ry="18" fill="url(#nodeGlow)" opacity="0.4"/>
+
+  <!-- node cores -->
+  <circle cx="240"  cy="200" r="5"   fill="white" opacity="1.0"/>
+  <circle cx="600"  cy="240" r="7"   fill="white" opacity="1.0"/>
+  <circle cx="960"  cy="260" r="5"   fill="white" opacity="1.0"/>
+  <circle cx="420"  cy="140" r="3.5" fill="white" opacity="0.9"/>
+  <circle cx="800"  cy="160" r="3.5" fill="white" opacity="0.9"/>
+  <circle cx="380"  cy="340" r="3"   fill="white" opacity="0.7"/>
+  <circle cx="760"  cy="380" r="3"   fill="white" opacity="0.7"/>
+  <circle cx="1120" cy="180" r="3"   fill="white" opacity="0.7"/>
+  <circle cx="1240" cy="240" r="2.5" fill="white" opacity="0.5"/>
+  <circle cx="80"   cy="120" r="2.5" fill="white" opacity="0.5"/>
+  <circle cx="40"   cy="280" r="2"   fill="white" opacity="0.4"/>
+  <circle cx="200"  cy="440" r="2"   fill="white" opacity="0.3"/>
+  <circle cx="380"  cy="520" r="2"   fill="white" opacity="0.3"/>
+  <circle cx="600"  cy="480" r="2"   fill="white" opacity="0.3"/>
+  <circle cx="1100" cy="400" r="2"   fill="white" opacity="0.4"/>
+  <circle cx="1200" cy="500" r="2"   fill="white" opacity="0.3"/>
+  <circle cx="460"  cy="60"  r="2"   fill="white" opacity="0.4"/>
+  <circle cx="840"  cy="60"  r="2"   fill="white" opacity="0.4"/>
+
+  <!-- scanlines overlay -->
+  <rect width="1280" height="640" fill="url(#scanlines)" opacity="0.12"/>
+  <!-- edge vignette -->
+  <rect width="1280" height="640" fill="url(#centerVig)"/>
+
+  <!-- ── MAIN TEXT ── -->
+  <!-- glow layers for $D00M -->
+  <text x="640" y="360" font-family="'Courier New', Courier, monospace" font-size="140" font-weight="bold"
+        fill="white" fill-opacity="0.04" text-anchor="middle" letter-spacing="12">$D00M</text>
+  <text x="640" y="360" font-family="'Courier New', Courier, monospace" font-size="140" font-weight="bold"
+        fill="white" fill-opacity="0.10" text-anchor="middle" letter-spacing="12">$D00M</text>
+  <text x="640" y="360" font-family="'Courier New', Courier, monospace" font-size="140" font-weight="bold"
+        fill="white" fill-opacity="0.40" text-anchor="middle" letter-spacing="12">$D00M</text>
+  <text x="640" y="360" font-family="'Courier New', Courier, monospace" font-size="140" font-weight="bold"
+        fill="white" fill-opacity="0.90" text-anchor="middle" letter-spacing="12">$D00M</text>
+
+  <!-- subtitle -->
+  <text x="640" y="420" font-family="'Courier New', Courier, monospace" font-size="22"
+        fill="white" fill-opacity="0.35" text-anchor="middle" letter-spacing="12">neurod00m</text>
+
+  <!-- descriptor line -->
+  <text x="640" y="470" font-family="'Courier New', Courier, monospace" font-size="13"
+        fill="white" fill-opacity="0.18" text-anchor="middle" letter-spacing="4">200,000 neurons · biological signal protocol · programmable biology</text>
+
+  <!-- top-right micro label -->
+  <text x="1240" y="40" font-family="'Courier New', Courier, monospace" font-size="10"
+        fill="white" fill-opacity="0.15" text-anchor="end" letter-spacing="2">CL1 / CORTICAL LABS</text>
+
+  <!-- bottom-left micro label -->
+  <text x="40" y="620" font-family="'Courier New', Courier, monospace" font-size="10"
+        fill="white" fill-opacity="0.12" text-anchor="start" letter-spacing="2">SUBSTRATE: BIOLOGICAL</text>
+</svg>

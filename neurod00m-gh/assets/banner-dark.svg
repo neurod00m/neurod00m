@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <!-- background gradient -->
+    <radialGradient id="bggrad" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <!-- node glow gradients -->
+    <radialGradient id="glow-xl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="white" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-lg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-md" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- center text glow backdrop -->
+    <radialGradient id="center-bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="black" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="black" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="black" stop-opacity="0"/>
+      <stop offset="100%" stop-color="black" stop-opacity="0.72"/>
+    </radialGradient>
+
+    <!-- signal streak gradients -->
+    <linearGradient id="streak-l1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="50%" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak-l2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="40%" stop-color="white" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak-r1" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="50%" stop-color="white" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur1p5"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="360" fill="url(#bggrad)"/>
+
+  <!-- ═══════════════ LEFT CLUSTER ═══════════════ -->
+
+  <!-- connections -->
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="0.7" fill="none">
+    <!-- main spokes from hub (190,180) -->
+    <line x1="190" y1="180" x2="72"  y2="68"/>
+    <line x1="190" y1="180" x2="295" y2="88"/>
+    <line x1="190" y1="180" x2="340" y2="195"/>
+    <line x1="190" y1="180" x2="275" y2="295"/>
+    <line x1="190" y1="180" x2="88"  y2="298"/>
+    <line x1="190" y1="180" x2="32"  y2="200"/>
+    <line x1="190" y1="180" x2="125" y2="118"/>
+    <line x1="190" y1="180" x2="155" y2="268"/>
+    <!-- satellite cross-links -->
+    <line x1="72"  y1="68"  x2="295" y2="88"/>
+    <line x1="72"  y1="68"  x2="125" y2="118"/>
+    <line x1="72"  y1="68"  x2="32"  y2="200"/>
+    <line x1="295" y1="88"  x2="340" y2="195"/>
+    <line x1="295" y1="88"  x2="125" y2="118"/>
+    <line x1="340" y1="195" x2="275" y2="295"/>
+    <line x1="275" y1="295" x2="88"  y2="298"/>
+    <line x1="275" y1="295" x2="155" y2="268"/>
+    <line x1="88"  y1="298" x2="32"  y2="200"/>
+    <line x1="88"  y1="298" x2="155" y2="268"/>
+    <line x1="32"  y1="200" x2="125" y2="118"/>
+    <line x1="125" y1="118" x2="155" y2="268"/>
+  </g>
+
+  <!-- bright connection to fired node -->
+  <line x1="190" y1="180" x2="72" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+  <line x1="72"  y1="68"  x2="125" y2="118" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>
+
+  <!-- satellite nodes left -->
+  <!-- (72,68) — firing bright -->
+  <circle cx="72" cy="68" r="44" fill="url(#glow-xl)" filter="url(#blur12)"/>
+  <circle cx="72" cy="68" r="18" fill="url(#glow-lg)" filter="url(#blur6)"/>
+  <circle cx="72" cy="68" r="8"  fill="url(#glow-md)" filter="url(#blur3)"/>
+  <circle cx="72" cy="68" r="3.5" fill="white" opacity="1"/>
+
+  <!-- (295,88) -->
+  <circle cx="295" cy="88" r="32" fill="url(#glow-lg)" filter="url(#blur12)"/>
+  <circle cx="295" cy="88" r="12" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="295" cy="88" r="3"  fill="white" opacity="0.88"/>
+
+  <!-- (340,195) — edge of cluster -->
+  <circle cx="340" cy="195" r="24" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="340" cy="195" r="2.5" fill="white" opacity="0.7"/>
+
+  <!-- (275,295) -->
+  <circle cx="275" cy="295" r="28" fill="url(#glow-lg)" filter="url(#blur12)"/>
+  <circle cx="275" cy="295" r="11" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="275" cy="295" r="2.8" fill="white" opacity="0.82"/>
+
+  <!-- (88,298) -->
+  <circle cx="88" cy="298" r="22" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="88" cy="298" r="2.2" fill="white" opacity="0.72"/>
+
+  <!-- (32,200) -->
+  <circle cx="32" cy="200" r="18" fill="url(#glow-sm)" filter="url(#blur6)"/>
+  <circle cx="32" cy="200" r="2"  fill="white" opacity="0.6"/>
+
+  <!-- (125,118) -->
+  <circle cx="125" cy="118" r="20" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="125" cy="118" r="2.2" fill="white" opacity="0.75"/>
+
+  <!-- (155,268) -->
+  <circle cx="155" cy="268" r="16" fill="url(#glow-sm)" filter="url(#blur6)"/>
+  <circle cx="155" cy="268" r="2"  fill="white" opacity="0.65"/>
+
+  <!-- HUB NODE (190,180) — main left hub -->
+  <circle cx="190" cy="180" r="70" fill="url(#glow-xl)" filter="url(#blur12)"/>
+  <circle cx="190" cy="180" r="36" fill="url(#glow-lg)" filter="url(#blur6)"/>
+  <circle cx="190" cy="180" r="16" fill="url(#glow-md)" filter="url(#blur3)"/>
+  <circle cx="190" cy="180" r="6"  fill="white" opacity="0.95"/>
+
+  <!-- ═══════════════ SIGNAL STREAKS ═══════════════ -->
+
+  <!-- left side horizontal streaks (like reference image) -->
+  <line x1="0" y1="68"  x2="350" y2="68"  stroke="url(#streak-l1)" stroke-width="0.7"/>
+  <line x1="0" y1="118" x2="280" y2="118" stroke="url(#streak-l2)" stroke-width="0.5"/>
+  <line x1="0" y1="180" x2="120" y2="180" stroke="url(#streak-l2)" stroke-width="0.4" opacity="0.6"/>
+  <line x1="0" y1="248" x2="160" y2="248" stroke="url(#streak-l2)" stroke-width="0.4" opacity="0.5"/>
+  <line x1="0" y1="298" x2="310" y2="298" stroke="url(#streak-l1)" stroke-width="0.6"/>
+
+  <!-- right side horizontal streaks -->
+  <line x1="1200" y1="62"  x2="850" y2="62"  stroke="url(#streak-r1)" stroke-width="0.7"/>
+  <line x1="1200" y1="112" x2="920" y2="112" stroke="url(#streak-r1)" stroke-width="0.5"/>
+  <line x1="1200" y1="180" x2="1080" y2="180" stroke="url(#streak-r1)" stroke-width="0.4" opacity="0.6"/>
+  <line x1="1200" y1="248" x2="1040" y2="248" stroke="url(#streak-r1)" stroke-width="0.4" opacity="0.5"/>
+  <line x1="1200" y1="298" x2="890"  y2="298" stroke="url(#streak-r1)" stroke-width="0.6"/>
+
+  <!-- ═══════════════ RIGHT CLUSTER ═══════════════ -->
+
+  <!-- connections -->
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="0.7" fill="none">
+    <line x1="1010" y1="180" x2="1128" y2="68"/>
+    <line x1="1010" y1="180" x2="905"  y2="88"/>
+    <line x1="1010" y1="180" x2="860"  y2="195"/>
+    <line x1="1010" y1="180" x2="925"  y2="295"/>
+    <line x1="1010" y1="180" x2="1112" y2="298"/>
+    <line x1="1010" y1="180" x2="1168" y2="200"/>
+    <line x1="1010" y1="180" x2="1075" y2="118"/>
+    <line x1="1010" y1="180" x2="1045" y2="268"/>
+    <line x1="1128" y1="68"  x2="905"  y2="88"/>
+    <line x1="1128" y1="68"  x2="1075" y2="118"/>
+    <line x1="1128" y1="68"  x2="1168" y2="200"/>
+    <line x1="905"  y1="88"  x2="860"  y2="195"/>
+    <line x1="905"  y1="88"  x2="1075" y2="118"/>
+    <line x1="860"  y1="195" x2="925"  y2="295"/>
+    <line x1="925"  y1="295" x2="1112" y2="298"/>
+    <line x1="925"  y1="295" x2="1045" y2="268"/>
+    <line x1="1112" y1="298" x2="1168" y2="200"/>
+    <line x1="1112" y1="298" x2="1045" y2="268"/>
+    <line x1="1168" y1="200" x2="1075" y2="118"/>
+  </g>
+
+  <!-- (1128,68) — firing bright -->
+  <line x1="1010" y1="180" x2="1128" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+
+  <circle cx="1128" cy="68" r="44" fill="url(#glow-xl)" filter="url(#blur12)"/>
+  <circle cx="1128" cy="68" r="18" fill="url(#glow-lg)" filter="url(#blur6)"/>
+  <circle cx="1128" cy="68" r="8"  fill="url(#glow-md)" filter="url(#blur3)"/>
+  <circle cx="1128" cy="68" r="3.5" fill="white" opacity="1"/>
+
+  <circle cx="905"  cy="88"  r="32" fill="url(#glow-lg)" filter="url(#blur12)"/>
+  <circle cx="905"  cy="88"  r="12" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="905"  cy="88"  r="3"  fill="white" opacity="0.88"/>
+
+  <circle cx="860"  cy="195" r="24" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="860"  cy="195" r="2.5" fill="white" opacity="0.7"/>
+
+  <circle cx="925"  cy="295" r="28" fill="url(#glow-lg)" filter="url(#blur12)"/>
+  <circle cx="925"  cy="295" r="11" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="925"  cy="295" r="2.8" fill="white" opacity="0.82"/>
+
+  <circle cx="1112" cy="298" r="22" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="1112" cy="298" r="2.2" fill="white" opacity="0.72"/>
+
+  <circle cx="1168" cy="200" r="18" fill="url(#glow-sm)" filter="url(#blur6)"/>
+  <circle cx="1168" cy="200" r="2"  fill="white" opacity="0.6"/>
+
+  <circle cx="1075" cy="118" r="20" fill="url(#glow-md)" filter="url(#blur6)"/>
+  <circle cx="1075" cy="118" r="2.2" fill="white" opacity="0.75"/>
+
+  <circle cx="1045" cy="268" r="16" fill="url(#glow-sm)" filter="url(#blur6)"/>
+  <circle cx="1045" cy="268" r="2"  fill="white" opacity="0.65"/>
+
+  <!-- HUB NODE (1010,180) -->
+  <circle cx="1010" cy="180" r="70" fill="url(#glow-xl)" filter="url(#blur12)"/>
+  <circle cx="1010" cy="180" r="36" fill="url(#glow-lg)" filter="url(#blur6)"/>
+  <circle cx="1010" cy="180" r="16" fill="url(#glow-md)" filter="url(#blur3)"/>
+  <circle cx="1010" cy="180" r="6"  fill="white" opacity="0.95"/>
+
+  <!-- ═══════════════ CENTER TEXT AREA ═══════════════ -->
+
+  <!-- backdrop to keep text legible -->
+  <ellipse cx="600" cy="180" rx="310" ry="145" fill="url(#center-bg)"/>
+
+  <!-- $D00M main logo -->
+  <!-- glow layer -->
+  <text x="600" y="172" font-family="'Courier New',Courier,monospace" font-weight="900"
+        font-size="80" text-anchor="middle" fill="white" opacity="0.12"
+        letter-spacing="6" filter="url(#blur6)">$D00M</text>
+  <!-- main -->
+  <text x="600" y="172" font-family="'Courier New',Courier,monospace" font-weight="900"
+        font-size="80" text-anchor="middle" fill="white" opacity="0.97"
+        letter-spacing="6">$D00M</text>
+
+  <!-- neurod00m subtitle -->
+  <text x="600" y="214" font-family="'Courier New',Courier,monospace"
+        font-size="14" text-anchor="middle" fill="rgba(255,255,255,0.32)"
+        letter-spacing="10">NEUROD00M</text>
+
+  <!-- tagline -->
+  <text x="600" y="252" font-family="'Courier New',Courier,monospace"
+        font-size="10.5" text-anchor="middle" fill="rgba(255,255,255,0.16)"
+        letter-spacing="4">200,000 NEURONS  ·  BIOLOGICAL SIGNAL PROTOCOL</text>
+
+  <!-- thin separator line -->
+  <line x1="460" y1="276" x2="740" y2="276" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+
+  <!-- vignette over everything -->
+  <rect width="1200" height="360" fill="url(#vignette)"/>
+
+  <!-- scanlines (very subtle) -->
+  <rect width="1200" height="360" fill="none" opacity="0.04"
+        style="background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.5) 3px,rgba(0,0,0,0.5) 4px)"/>
+</svg>
